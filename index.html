@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Extension</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <img src="./images/logo.svg" alt="logo">
+        <div class="day-night">
+            <img src="./images/icon-moon.svg" alt="moon-day icon" class="moon-sun">
+        </div>
+    </header>
+
+    <main>
+        <div class="title">
+            <h1>Extensions List</h1>
+
+            <div class="buttons">
+                <button type="button" class="active allButton">All</button>
+                <button type="button" class="activeButton">Active</button>
+                <button type="button" class="inactiveButton">Inactive</button>
+            </div>
+        </div>
+
+        <div class="extensionWrapper"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body> 
+
+</html>

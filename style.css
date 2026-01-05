@@ -1,0 +1,303 @@
+:root {
+    /* Neutral*/
+    --neutral900: hsl(227, 75%, 14%);
+    --neutral800: hsl(226, 25%, 17%);
+    --neutral700: hsl(225, 23%, 24%);
+    --neutral600: hsl(226, 11%, 37%);
+    --neutral300: hsl(0, 0%, 78%);
+    --neutral200: hsl(217, 61%, 90%);
+    --neutral100: hsl(0, 0%, 93%);
+    --neutral0: hsl(200, 60%, 99%);
+
+    /* Red*/
+    --red400: hsl(3, 86%, 64%);
+    --red500: hsl(3, 71%, 56%);
+    --red700: hsl(3, 77%, 44%);
+
+    /* Gradient */
+    --lightGradient: linear-gradient(180deg, #ebf2fc 0%, #eef8f9 100%);
+    --darkGradient: linear-gradient(180deg, #040918 0%, #091540 100%);
+}
+
+/* Container for the switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+/* Hide default checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--neutral300);
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+/* The circle inside the switch */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    top: 4px;
+    background-color: var(--neutral0);
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* When checkbox is checked */
+input:checked + .slider {
+    background-color: var(--red500);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans", sans-serif;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 50px;
+    background: var(--lightGradient);
+    padding: 50px 20px 100px 20px;
+    min-height: 100vh;
+
+    &.bodyDark {
+        background: var(--darkGradient);
+        color: var(--neutral100);
+    }
+}
+
+header {
+    width: 100%;
+    height: 60px;
+    max-width: 66.875rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: var(--neutral0);
+
+    & > .day-night {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background-color: var(--neutral100);
+        border-radius: 10px;
+        cursor: pointer;
+
+        &.dnDark {
+            background-color: var(--neutral700);
+        }
+    }
+
+    &.headerDark {
+        background-color: var(--neutral800);
+    }
+}
+
+main {
+    width: 100%;
+    max-width: 66.875rem;
+    display: grid;
+    justify-items: center;
+
+    & > .title {
+        width: 100%;
+        max-width: 66.875rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+
+        & > .buttons > button {
+            font-size: 0.875rem;
+            padding: 10px 15px;
+            border: 1px solid var(--neutral300);
+            outline: none;
+            border-radius: 20px;
+            color: var(--neutral600);
+            background-color: var(--neutral0);
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--neutral100);
+            }
+
+            &.active {
+                color: var(--neutral0);
+                background-color: var(--red500);
+            }
+
+            &.darkButtons {
+                color: var(--neutral0);
+                background-color: var(--neutral700);
+                border: 1px solid var(--neutral700);
+
+                &.active {
+                    color: var(--neutral900);
+                    background-color: var(--red500);
+                }
+            }
+        }
+    }
+
+    & > .extensionWrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 66.875rem;
+
+        & > .extension {
+            width: 350px;
+            background-color: var(--neutral0);
+            border-radius: 10px;
+            padding: 15px;
+
+            & > .extensionName {
+                height: 90px;
+                display: flex;
+                gap: 15px;
+                margin-bottom: 25px;
+
+                & > img {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                & > .text > :first-child {
+                    font-size: 1.3rem;
+                    font-weight: 700;
+                    margin-bottom: 5px;
+                }
+
+                > .text > :last-child {
+                    font-size: 0.875rem;
+                }
+            }
+
+            & > .extensionStatus {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                & > button {
+                    font-size: 0.875rem;
+                    padding: 8px 14px;
+                    border: 1px solid var(--neutral300);
+                    outline: none;
+                    border-radius: 20px;
+                    color: var(--neutral600);
+                    background-color: var(--neutral0);
+                    cursor: pointer;
+
+                    &:hover {
+                        color: var(--neutral0);
+                        background-color: var(--red500);
+                    }
+
+                    &.btnDark {
+                        background-color: var(--neutral700);
+                        border: 1px solid var(--neutral300);
+                        color: var(--neutral100);
+
+                        &:hover {
+                            border: 1px double var(--red700);
+                        }
+                    }
+                }
+            }
+
+            &.extensionDark {
+                background-color: var(--neutral800);
+                border: 1px solid var(--neutral700);
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1124px) {
+    main > .extensionWrapper {
+        width: 100%;
+        max-width: 44.375rem;
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 630px) {
+    header {
+        & > img {
+            width: 135px;
+        }
+
+        & > .day-night {
+            width: 30px;
+            height: 30px;
+
+            & > img {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+
+    main > .title {
+        display: grid;
+        justify-content: center;
+        gap: 10px;
+
+        & > .buttons {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+    }
+}
+
+@media screen and (max-width: 400px) {
+    body {
+        padding: 50px 10px 100px 10px;
+    }
+}
+
+@media screen and (max-width: 375px) {
+    main {
+        & > .extensionWrapper {
+            & > .extension {
+                width: 100%;
+
+                & > .extensionName {
+                    & > img {
+                        width: 45px;
+                        height: 45px;
+                    }
+                }
+            }
+        }
+    }
+}
